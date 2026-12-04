@@ -42,7 +42,7 @@ app.get("/", (req, res)=>{
   return res.status(200).json({ message: 'всем привет' });
 })
 
-app.get("/auth/me", async (req, res) => {
+app.get("/api/auth/me", async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
     const body = req.body || {};
@@ -68,7 +68,7 @@ app.get("/auth/me", async (req, res) => {
   }
 });
 
-app.post("/login", async (req, res) => {
+app.post("/api/login", async (req, res) => {
   try {
     const { login, password } = req.body;
 
@@ -108,7 +108,7 @@ app.post("/login", async (req, res) => {
   }
 });
 
-app.post("/refresh-token", async (req, res) => {
+app.post("/api/refresh-token", async (req, res) => {
   try {
     const refreshToken_ = req.cookies.refreshToken;
     console.log('refreshToken_', refreshToken_);
@@ -137,7 +137,7 @@ app.post("/refresh-token", async (req, res) => {
   }
 });
 
-app.post("/logout", async (req, res) => {
+app.post("/api/logout", async (req, res) => {
   res
     .clearCookie('refreshToken', {
       httpOnly: true,
@@ -173,7 +173,7 @@ app.use((req, res, next) => {
   }
 });
 
-app.get('/area1', (req, res) => {
+app.get('/api/area1', (req, res) => {
   res.status(200).type('json').send({ message: 'area1 page is available' });
 });
 
